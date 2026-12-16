@@ -1,3 +1,3 @@
 class NewsApi {
-  getNews() {}
+  void getNews() {}
 }
