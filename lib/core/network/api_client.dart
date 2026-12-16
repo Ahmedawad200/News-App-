@@ -8,48 +8,50 @@ import 'api_endpoints.dart';
 import 'api_exceptions.dart';
 import 'api_result.dart';
 
-/// عميل HTTP موحّد مبني على Dio.
-///
-/// final res = await ApiClient.instance.get<List>('/items');
 class ApiClient {
   ApiClient._() {
-    _dio = Dio(BaseOptions(
-      baseUrl: AppConstants.baseUrl,
-      connectTimeout: AppConstants.connectTimeout,
-      receiveTimeout: AppConstants.receiveTimeout,
-      headers: {'Accept': 'application/json'},
-    ));
+    _dio = Dio(
+      BaseOptions(
+        baseUrl: AppConstants.baseUrl,
+        connectTimeout: AppConstants.connectTimeout,
+        receiveTimeout: AppConstants.receiveTimeout,
+        headers: {'Accept': 'application/json'},
+      ),
+    );
 
-    _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        final token = await LocalStorage.getToken();
-        if (token != null) options.headers['Authorization'] = 'Bearer $token';
-        handler.next(options);
-      },
-      onError: (e, handler) async {
-        // لو التوكن انتهى: جرّب refresh مرة واحدة ثم أعد الطلب.
-        final isRefreshCall = e.requestOptions.path == ApiEndpoints.refresh;
-        if (e.response?.statusCode == 401 && !isRefreshCall) {
-          final ok = await _tryRefresh();
-          if (ok) {
-            try {
-              final token = await LocalStorage.getToken();
-              final req = e.requestOptions;
-              req.headers['Authorization'] = 'Bearer $token';
-              return handler.resolve(await _dio.fetch(req));
-            } on DioException catch (err) {
-              return handler.next(err);
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = await LocalStorage.getToken();
+          if (token != null) options.headers['Authorization'] = 'Bearer $token';
+          handler.next(options);
+        },
+        onError: (e, handler) async {
+          final isRefreshCall = e.requestOptions.path == ApiEndpoints.refresh;
+          if (e.response?.statusCode == 401 && !isRefreshCall) {
+            final ok = await _tryRefresh();
+            if (ok) {
+              try {
+                final token = await LocalStorage.getToken();
+                final req = e.requestOptions;
+                req.headers['Authorization'] = 'Bearer $token';
+                return handler.resolve(await _dio.fetch(req));
+              } on DioException catch (err) {
+                return handler.next(err);
+              }
             }
+            await LocalStorage.clearTokens();
+            AppNavigator.pushAndClear(AppRoutes.login);
           }
-          await LocalStorage.clearTokens();
-          AppNavigator.pushAndClear(AppRoutes.login);
-        }
-        handler.next(e);
-      },
-    ));
+          handler.next(e);
+        },
+      ),
+    );
 
     if (kDebugMode) {
-      _dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+      _dio.interceptors.add(
+        LogInterceptor(requestBody: true, responseBody: true),
+      );
     }
   }
 
@@ -70,11 +72,19 @@ class ApiClient {
     }
   }
 
-  Future<ApiResult<T>> get<T>(String path, {Map<String, dynamic>? query, CancelToken? cancelToken}) =>
-      _run(() => _dio.get(path, queryParameters: query, cancelToken: cancelToken));
+  Future<ApiResult<T>> get<T>(
+    String path, {
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) => _run(
+    () => _dio.get(path, queryParameters: query, cancelToken: cancelToken),
+  );
 
-  Future<ApiResult<T>> post<T>(String path, {dynamic data, Map<String, dynamic>? query}) =>
-      _run(() => _dio.post(path, data: data, queryParameters: query));
+  Future<ApiResult<T>> post<T>(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? query,
+  }) => _run(() => _dio.post(path, data: data, queryParameters: query));
 
   Future<ApiResult<T>> put<T>(String path, {dynamic data}) =>
       _run(() => _dio.put(path, data: data));
