@@ -1,23 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/data/models/news_model.dart';
 
 class ItemCard extends StatelessWidget {
-  final String imageUrl;
-  final String category;
-  final String title;
+  final Article article;
   final VoidCallback? onTap;
 
-  const ItemCard({
-    super.key,
-    required this.imageUrl,
-    required this.category,
-    required this.title,
-    this.onTap,
-  });
+  const ItemCard({super.key, required this.article, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -32,7 +23,7 @@ class ItemCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
-                imageUrl,
+                article.urlToImage ?? 'https://via.placeholder.com/300x200',
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: 183,
@@ -50,11 +41,25 @@ class ItemCard extends StatelessWidget {
             const SizedBox(height: 12),
 
             // الكاتيجوري
-            Text(category, style: text.bodySmall),
+            Text(
+              article.author ?? 'unkown',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: .w500,
+                color: Color(0xffB0B3B8),
+              ),
+            ),
             const SizedBox(height: 4),
 
             // العنوان
-            Text(title, style: text.bodyMedium),
+            Text(
+              article.title ?? 'unkown',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: .w500,
+                color: Color(0xffE4E6EB),
+              ),
+            ),
 
             // الوصف
           ],

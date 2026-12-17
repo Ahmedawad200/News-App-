@@ -7,9 +7,7 @@ void main() {
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeController().mode,
+      theme: AppTheme.dark,
       home: HomeScreen(),
     ),
   );

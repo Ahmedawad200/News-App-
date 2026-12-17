@@ -1,7 +1,8 @@
+///! convert from json to object can display it on screen
 class NewsModel {
   String? status;
   int? totalResults;
-  List<Articles>? articles;
+  List<Article>? articles;
 
   NewsModel({this.status, this.totalResults, this.articles});
 
@@ -9,40 +10,26 @@ class NewsModel {
     status = json['status'];
     totalResults = json['totalResults'];
     if (json['articles'] != null) {
-      articles = <Articles>[];
+      articles = <Article>[];
       json['articles'].forEach((v) {
-        articles!.add(Articles.fromJson(v));
+        articles!.add(Article.fromJson(v));
       });
     }
   }
 }
 
-class Articles {
+class Article {
   String? author;
   String? title;
   String? description;
-  String? url;
   String? urlToImage;
-  String? publishedAt;
-  String? content;
 
-  Articles({
-    this.author,
-    this.title,
-    this.description,
-    this.url,
-    this.urlToImage,
-    this.publishedAt,
-    this.content,
-  });
+  Article({this.author, this.title, this.description, this.urlToImage});
 
-  Articles.fromJson(Map<String, dynamic> json) {
+  Article.fromJson(Map<String, dynamic> json) {
     author = json['author'];
     title = json['title'];
     description = json['description'];
-    url = json['url'];
     urlToImage = json['urlToImage'];
-    publishedAt = json['publishedAt'];
-    content = json['content'];
   }
 }
