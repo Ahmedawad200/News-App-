@@ -23,6 +23,7 @@ class Article {
   String? title;
   String? description;
   String? urlToImage;
+  String? content;
 
   Article({this.author, this.title, this.description, this.urlToImage});
 
@@ -31,5 +32,6 @@ class Article {
     title = json['title'];
     description = json['description'];
     urlToImage = json['urlToImage'];
+    content = json['content'];
   }
 }

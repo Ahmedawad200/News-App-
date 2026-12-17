@@ -4,7 +4,6 @@ import 'package:news_app/data/models/news_model.dart';
 import 'package:news_app/view/screens/details_news_screen.dart';
 import 'package:news_app/view/widgets/app_bar.dart';
 import 'package:news_app/view/widgets/item_card.dart';
-import 'package:news_app/view/widgets/app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const new({super.key});
@@ -38,7 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: () => {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => DetailsNews()),
+                      MaterialPageRoute(
+                        builder: (_) => DetailsNews(article: articles![index]),
+                      ),
                     ),
                   },
                   article: Article(
