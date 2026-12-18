@@ -11,12 +11,14 @@ class ItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
+
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: Color(0xff202020),
           borderRadius: BorderRadius.circular(16),
         ),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -26,21 +28,16 @@ class ItemCard extends StatelessWidget {
                 article.urlToImage ?? 'https://via.placeholder.com/300x200',
                 fit: BoxFit.cover,
                 width: double.infinity,
-                height: 183,
+                height: 250,
 
                 loadingBuilder: (context, child, progress) {
                   if (progress == null) return child;
                   return const Center(child: CircularProgressIndicator());
                 },
-                errorBuilder: (_, _, _) => const Center(
-                  child: Icon(Icons.broken_image_outlined, size: 20),
-                ),
               ),
             ),
 
             const SizedBox(height: 12),
-
-            // الكاتيجوري
             Text(
               article.author ?? 'unkown',
               style: TextStyle(
@@ -51,7 +48,6 @@ class ItemCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
 
-            // العنوان
             Text(
               article.title ?? 'unkown',
               style: TextStyle(
@@ -60,8 +56,6 @@ class ItemCard extends StatelessWidget {
                 color: Color(0xffE4E6EB),
               ),
             ),
-
-            // الوصف
           ],
         ),
       ),
