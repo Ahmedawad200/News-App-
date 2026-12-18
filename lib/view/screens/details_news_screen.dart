@@ -25,7 +25,7 @@ class DetailsNews extends StatelessWidget {
                       height: 248,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_, _, _) => Container(
                         height: 248,
                         color: Colors.grey.shade300,
                         child: const Icon(Icons.broken_image, size: 48),
