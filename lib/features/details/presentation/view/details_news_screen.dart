@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/data/models/news_model.dart';
-import 'package:news_app/view/widgets/app_bar.dart';
+import 'package:news_app/features/home/presentation/view/widgets/app_bar.dart';
+import 'package:news_app/features/home/presentation/view_model/news_model.dart';
 
 class DetailsNews extends StatelessWidget {
   final Article article;

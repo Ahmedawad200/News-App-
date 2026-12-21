@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/data/models/news_model.dart';
+import 'package:news_app/features/home/presentation/view_model/news_model.dart';
 
 class ItemCard extends StatelessWidget {
   final Article article;

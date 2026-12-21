@@ -4,7 +4,7 @@
 //import 'package:http/http.dart' as http;
 import 'package:news_app/core/api/api_result.dart';
 import 'package:news_app/core/api/get_api.dart';
-import 'package:news_app/data/models/news_model.dart';
+import 'package:news_app/features/home/presentation/view_model/news_model.dart';
 
 class NewsApi {
   static Future<ResultApi<NewsModel>> getNews() async {
